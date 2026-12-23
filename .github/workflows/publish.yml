@@ -51,7 +51,7 @@ jobs:
           test "$current" = "$CANDIDATE"
       - name: Select versioning or publication
         id: mode
-        uses: changesets/action/select-mode@v2.1.2
+        uses: changesets/action/select-mode@v2.2.0
 
   version:
     needs: select
@@ -74,7 +74,7 @@ jobs:
           ignore-scripts: 'true'
       - name: Create or update the release pull request
         id: version
-        uses: changesets/action/version@v2.1.2
+        uses: changesets/action/version@v2.2.0
         with:
           pr-base-branch: main
           pr-title: Prepare the next reparticle release
@@ -113,7 +113,7 @@ jobs:
         run: pnpm packages:check
       - name: Pack the release candidate
         id: pack
-        uses: changesets/action/pack@v2.1.2
+        uses: changesets/action/pack@v2.2.0
         with:
           publish-plan-artifact-id: ${{ needs.select.outputs.plan }}
 
@@ -146,7 +146,7 @@ jobs:
           current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
           test "$current" = "$CANDIDATE"
       - name: Publish through npm trusted authentication
-        uses: changesets/action/publish@v2.1.2
+        uses: changesets/action/publish@v2.2.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.artifact }}
           create-github-releases: true
